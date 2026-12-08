@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "time-keeper",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "time-keeper-db",
+      "database_id": "20e8fb77-fff2-4e73-9ce3-d58c8d8f256c"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "vars": {
+    "TIMEZONE": "Asia/Colombo",
+    "NTFY_URL": "https://ntfy.sh"
+  }
+}
