@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Gate — Options</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #09090b;
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 480px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+    .sub { color: #a1a1aa; font-size: 13px; margin-bottom: 24px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #a1a1aa; margin-bottom: 8px; letter-spacing: 0.04em; text-transform: uppercase; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      background: #0f0f0f;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+      color: #fafafa;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #2563eb; }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.save { background: #2563eb; color: #ffffff; }
+    button.save:hover { background: #1d4ed8; }
+    button.save:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 12px; font-size: 13px; min-height: 18px; }
+    .status.ok { color: #34d399; }
+    .status.err { color: #f87171; }
+    .hint { margin-top: 20px; font-size: 12px; color: #a1a1aa; line-height: 1.5; }
+    .hint code { background: #27272a; padding: 2px 6px; border-radius: 4px; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Task Gate</h1>
+    <div class="sub">Configure access to your Time Keeper API.</div>
+
+    <label for="api-token">API Token</label>
+    <input type="password" id="api-token" placeholder="Bearer token from ~/.config/time-keeper/token" autocomplete="off">
+
+    <button class="save" id="save-btn">Save token</button>
+    <div class="status" id="status"></div>
+
+    <div class="hint">
+      Get your token from <code>~/.config/time-keeper/token</code> on your machine, or set it as the
+      <code>API_TOKEN</code> secret in your deployed Time Keeper Worker. Without a token, the gate
+      cannot fetch your agenda.
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

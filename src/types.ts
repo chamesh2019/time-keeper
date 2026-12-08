@@ -4,6 +4,12 @@ export interface Env {
   NTFY_URL: string;
   NTFY_TOPIC?: string;
   API_TOKEN?: string;
+  OAUTH_KV: KVNamespace;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  ALLOWED_GOOGLE_EMAIL?: string;
+  OAUTH_ADMIN_TOKEN?: string;
+  OAUTH_PROVIDER: import("@cloudflare/workers-oauth-provider").OAuthHelpers;
 }
 
 export type TaskStatus = "not_started" | "in_progress" | "blocked" | "done";

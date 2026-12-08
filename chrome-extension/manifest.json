@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Task Gate",
+  "version": "0.1.1",
+  "description": "Intercept distracting sites with your top tasks before you scroll.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://time-keeper.chames.dev/*"],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.instagram.com/*", "*://*.x.com/*"],
+      "js": ["gate.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "options_page": "options.html"
+}

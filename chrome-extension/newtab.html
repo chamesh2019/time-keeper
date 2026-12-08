@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Gate — New Tab</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #09090b;
+      color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+    .sub { color: #a1a1aa; font-size: 13px; margin-bottom: 32px; }
+    .card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 24px;
+      width: 100%;
+      max-width: 520px;
+    }
+    .card h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: 0.06em; }
+    .task { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #27272a; }
+    .task:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .task-title { font-size: 15px; font-weight: 600; color: #fafafa; margin-bottom: 4px; }
+    .task-step { font-size: 13px; color: #d4d4d8; margin-bottom: 4px; }
+    .task-due { font-size: 12px; color: #a1a1aa; }
+    .empty { color: #a1a1aa; font-size: 14px; margin-top: 8px; }
+    .muted { color: #a1a1aa; font-size: 12px; margin-top: 24px; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Task Gate</h1>
+  <div class="sub">Your next tasks before you open a new tab.</div>
+  <div class="card">
+    <h2>Top tasks</h2>
+    <div id="task-list">
+      <div class="task"><div class="empty">Loading tasks…</div></div>
+    </div>
+  </div>
+  <div class="muted">
+    Configure your API token in <a id="options-link" href="#">extension options</a>.
+  </div>
+  <script src="newtab.js"></script>
+</body>
+</html>
